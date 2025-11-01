@@ -1,3 +1,9 @@
-logger/node_modules
-logger/package-lock.json
-.vscode
+**/node_modules
+**/package-lock.json
+**/**.log
+**/**-audit.json
+**/.vscode
+.vscode/**
+**/.gitignore
+
+logger/index.test.js
