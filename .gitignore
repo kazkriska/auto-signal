@@ -5,3 +5,5 @@
 **/.vscode
 .vscode/**
 **/.gitignore
+
+logger/index.test.js
