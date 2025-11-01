@@ -1,0 +1,45 @@
+
+## Agent Instructions
+
+This document outlines the conventions and commands for this repository.
+
+### Project Summary
+
+The goal of this application is to automate both **advertising** and **customer relationship management (CRM)** for small e-commerce businesses that
+operate through **Signal Messenger**. The system acts as a hybrid **marketing bot + sales assistant**, capable of broadcasting product advertisements
+to groups, detecting and engaging potential leads, and managing direct message conversations in a structured, automated CRM workflow.
+
+### Running the Application
+
+- **CRM:** To run the CRM, execute the following command from the root of the repository: `node crm/main.js`
+- **Logger:** To view the logs in Grafana, run `docker-compose up -d --build` in the `logger` directory, then open http://localhost:3001 in your
+browser.
+
+### Code Style
+
+- **Imports:** Use ES Modules (`import`/`export`).
+- **Formatting:**
+  - Indent with 2 spaces.
+  - Use semicolons at the end of statements.
+- **Types:** This is not a typed codebase. Do not add type annotations.
+- **Naming Conventions:**
+  - `camelCase` for variables and functions.
+  - `PascalCase` for classes.
+  - `UPPER_CASE` for constants.
+- **Error Handling:** Log errors using the provided logger.
+
+### Database
+
+The database is a `lowdb` JSON database. The database files are located in `data/db`. The schemas are located in `data/schemas`. The database is
+initialized in `data/database.js`. The data is validated in `data/validator.js`.
+
+To use the database, you need to import the `db` object from `data/database.js`. Then, you can use the `db` object to read and write data. For example,
+to read the users, you can use `db.users.read()`. To write the users, you can use `db.users.write()`.
+
+### Logging
+
+The logger is configured in `logger/logger.js`. It has two main transports:
+
+1.  **Console Transport:** This transport prints logs to the console in a human-readable format. It's useful for development and debugging.
+2.  **Daily Rotate File Transport:** This transport writes logs to files in the `logs/` directory. It creates a new log file every day and keeps a
+history of old log files. The logs are written in JSON format, which is ideal for parsing and analysis by log aggregation systems like Loki.
