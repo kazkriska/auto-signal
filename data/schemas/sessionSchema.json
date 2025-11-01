@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Session",
+  "description": "A CRM conversation session",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the session (session UUID)"
+    },
+    "userId": {
+      "type": "string",
+      "description": "The ID of the user in the session"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "completed", "abandoned"]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "currentStage": {
+      "type": "string",
+      "enum": ["item_inquiry", "quantity_confirmation", "price_confirmation", "location_coordination", "payment_verification"]
+    },
+    "order": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "price": {
+          "type": "number"
+        }
+      },
+      "required": ["items", "quantity", "price"]
+    },
+    "meetup": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string"
+        }
+      },
+      "required": ["location", "time"]
+    },
+    "paymentConfirmed": {
+      "type": "boolean"
+    },
+    "chatHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "speaker": {
+            "type": "string",
+            "enum": ["user", "bot"]
+          },
+          "message": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": ["speaker", "message", "timestamp"]
+      }
+    }
+  },
+  "required": ["id", "userId", "status", "createdAt", "updatedAt", "currentStage", "order", "meetup", "paymentConfirmed", "chatHistory"]
+}
