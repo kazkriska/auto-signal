@@ -1,0 +1,25 @@
+
+{
+  "name": "auto-signal",
+  "version": "1.0.0",
+  "description": "Automated advertising and CRM for e-commerce on Signal Messenger.",
+  "main": "dock_her/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node dock_her/server.js",
+    "docker:up": "docker-compose -f dock_her/docker-compose.yml up --build",
+    "docker:down": "docker-compose -f dock_her/docker-compose.yml down"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ajv": "^8.12.0",
+    "ajv-formats": "^2.1.1",
+    "express": "^4.18.2",
+    "lowdb": "^5.1.0",
+    "uuid": "^9.0.1",
+    "winston": "^3.11.0",
+    "winston-daily-rotate-file": "^4.7.1"
+  }
+}

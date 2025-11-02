@@ -1,0 +1,27 @@
+version: "3.8"
+
+# The `include` directive merges the specified compose file.
+# Docker Compose correctly resolves paths within the included file relative to its location.
+include:
+  - ../logger/docker-compose.yml
+
+services:
+  # The api-server is the only service we need to define here.
+  # The logging services (loki, promtail, grafana) and their network/volumes
+  # are all inherited from the included file.
+  api-server:
+    build:
+      context: ..
+      dockerfile: dock_her/Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      # Mount the entire project directory for live code reloading during development
+      - type: bind
+        source: ..
+        target: /usr/src/app
+    networks:
+      - loki
+    depends_on:
+      - loki
+    restart: unless-stopped
