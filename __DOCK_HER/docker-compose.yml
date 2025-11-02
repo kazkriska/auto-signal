@@ -12,7 +12,7 @@ services:
   api-server:
     build:
       context: ..
-      dockerfile: dock_her/Dockerfile
+      dockerfile: __DOCK_HER/Dockerfile
     ports:
       - "3000:3000"
     volumes:

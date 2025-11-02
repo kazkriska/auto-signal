@@ -18,4 +18,4 @@ COPY . .
 EXPOSE 3000
 
 # Define the command to run the app
-CMD [ "node", "dock_her/server.js" ]
+CMD [ "node", "__DOCK_HER/server.js" ]

@@ -1,14 +1,13 @@
-
 {
   "name": "auto-signal",
   "version": "1.0.0",
   "description": "Automated advertising and CRM for e-commerce on Signal Messenger.",
-  "main": "dock_her/server.js",
+  "main": "__DOCK_HER/server.js",
   "type": "module",
   "scripts": {
-    "start": "node dock_her/server.js",
-    "docker:up": "docker-compose -f dock_her/docker-compose.yml up --build",
-    "docker:down": "docker-compose -f dock_her/docker-compose.yml down"
+    "start": "node __DOCK_HER/server.js",
+    "docker:up": "docker-compose -f __DOCK_HER/docker-compose.yml up --build",
+    "docker:down": "docker-compose -f __DOCK_HER/docker-compose.yml down"
   },
   "keywords": [],
   "author": "",
