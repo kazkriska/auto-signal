@@ -1,0 +1,23 @@
+{
+  "sessions": [
+    {
+      "id": "session-abc",
+      "userId": "user-123",
+      "status": "active",
+      "createdAt": "2025-11-01T21:39:38.200Z",
+      "updatedAt": "2025-11-01T21:39:38.200Z",
+      "currentStage": "item_inquiry",
+      "order": {
+        "items": [],
+        "quantity": 0,
+        "price": 0
+      },
+      "meetup": {
+        "location": "",
+        "time": ""
+      },
+      "paymentConfirmed": false,
+      "chatHistory": []
+    }
+  ]
+}
