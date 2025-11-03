@@ -12,4 +12,4 @@ else
 fi
 
 # Run the container
-docker run -itd --name "$CONTAINER_NAME" "$IMAGE_NAME"
+docker run -itd --name "$CONTAINER_NAME" --volume ./controllers/:/usr/src/controllers-4-sig "$IMAGE_NAME"
